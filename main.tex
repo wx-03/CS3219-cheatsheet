@@ -2005,5 +2005,199 @@
 
     \textbf{\uline{Lecture 8 - Microservice architecture}}
 
+    \textbf{\uline{Lecture 9 - Event-driven architecture}}
+
+    \textbf{Events - four views}
+
+    \begin{enumerate}
+        \item Event storming
+        \begin{itemize}
+            \item Use events to discover microservices
+            \item Domain events (from the business)
+        \end{itemize}
+        \item Event sourcing
+        \begin{itemize}
+            \item Reconstruct the state by replaying events
+        \end{itemize}
+        \item Event notification
+        \begin{itemize}
+            \item Something happened
+            \item Carries a smal amount of data
+        \end{itemize}
+        \item Event-carried state transfer
+        \begin{itemize}
+            \item Event carries data consumers need
+        \end{itemize}
+    \end{enumerate}
+
+    Events are anything that happens within the scope of the business communication
+    structure (the business system)
+    \begin{itemize}
+        \item Events act as both data and as a means of asynchronous communication between services
+        \item E.g. receiving an invoice, booking a room, creating an employee record, pushing a commit, etc.
+    \end{itemize}
+
+    \textbf{Initiating and derived events}
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{initiating_derived_events.png}
+    \end{Figure}
+
+    \textbf{Event vs command vs query}
+
+    Command
+    \begin{itemize}
+        \item Intent, imperative (e.g. ChargeCard)
+        \item Sent to a specific receiver
+    \end{itemize}
+
+    Event
+    \begin{itemize}
+        \item Fact, written in past tense (e.g. CardCharged)
+        \item Broadcast by its owner; can only be reacted to
+    \end{itemize}
+
+    Query
+    \begin{itemize}
+        \item Asks for current state (e.g. GetBalance)
+        \item Needs a reply; no state change
+    \end{itemize}
+
+    \textbf{\uline{Lecture 10 - Asynchronous communication}}
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{event-driven_microservices.png}
+    \end{Figure}
+
+    \textbf{Synchronous communication}
+
+    Request-reply
+
+    \begin{itemize}
+        \item Components/services exchange information, at the same time with each other
+        \item Sender sends a request to the receiver and receiver sends a response
+        \begin{itemize}
+            \item Tightly coupled
+            \item Connection overhead
+            \item Sender has to handle failures
+        \end{itemize}
+    \end{itemize}
+
+    \textbf{Asynchronous communication}
+
+    \begin{itemize}
+        \item A communication with a lag between sending a message and the receiver
+        receiving, interpreting, or responding to it.
+        \item It enables independent functioning of sender and receiver
+        \item It also enables one-to-many communication: a sender can send a request to multiple receivers at once
+        \begin{itemize}
+            \item Loosely coupled
+            \item Need notification (if u are waiting for a response, u need a notification / polling)
+            \item Sender has to handle context mapping of notification (senders have to map answers back to queries)
+        \end{itemize}
+    \end{itemize}
+
+    \textbf{HTTP/HTTPS}
+
+    HTTP is synchronous in nature
+
+    A client, typically a web browser, sends a request for a resource to a server,
+    and the server sends back a response corresponding to the resource (or a response
+    with an error message if it can’t process the request for some reason).
+
+    A resource can be a simple HTML file returned verbatim to the browser or a program
+    that generates the response dynamically.
+
+    \textbf{Asynchronity in request-reply pattern}
+
+    If a particular backend service takes a considerable amount of time to respond, the caller
+    does not need to wait. How can we make use of asynchronicity in such a situation?
+
+    \begin{itemize}
+        \item Decouple backend processing from the requester, where backend processing
+        needs to be asynchronous, but the requester still needs a clear response.
+    \end{itemize}
+
+    API endpoint sends 202 accepted and a link to a status endpoint.
+
+    Client polls the status endpoint.
+
+    When it is ready, status endpoint returns 302 and redirects to resource
+
+    \textbf{Event vs message}
+
+    \begin{itemize}
+        \item Both constructs:
+        \begin{itemize}
+            \item Utilize asynchronous communication
+            \item Facilitate decoupling of services
+            \item Carry some information from one service to the other for the second one to consume
+        \end{itemize}
+        \item The intent with which a message or event is sent makes the difference
+        \item Events are in past tense
+        \begin{itemize}
+            \item Order placed, payment rejected, order shipped
+        \end{itemize}
+        \item Messages are stated as commands.
+        \begin{itemize}
+            \item Apply payment, ship order, notify customer
+        \end{itemize}
+    \end{itemize}
+
+    Events carry informations and facts about a state change and are broadcasted for other services to consume
+
+    Messages carry a request to be executed by another service (got a designated receiver)
+
+    \begin{itemize}
+        \item Command -- to perform some action by the target service
+        \item Query -- get some data from the target service
+    \end{itemize}
+
+    Messages are point-to-point communciation between two services
+
+    \textbf{Topic vs queue}
+
+    Event sent to topic, message sent to queueu
+
+    \begin{itemize}
+        \item Topics
+        \begin{itemize}
+            \item Enable one-to-many communication, reaching multiple subscribers
+            simultaneously
+            \item Allow for non-sequential processing
+            \begin{itemize}
+                \item Partitions allow u to split one topic into different sub-topics (?)
+                \item If unassigned to a partition, kafka will assign in round-robin
+                \item In a single partition, an order is maintained for processing
+                through a unique offset to each event
+                \item With multiple partitions, there could be difference between
+                the order in which a producer sends messages and how the consumer receives them
+            \end{itemize}
+        \end{itemize}
+        \item Queue
+        \begin{itemize}
+            \item Have a single receiver, ensuring that each message reaches one receiver
+            \item FIFO
+            \begin{itemize}
+                \item Messages are processed in the order they are received
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+
+    \textbf{Ownership of payload}
+
+    \begin{itemize}
+        \item Events - publisher owns the Event payload and the underlying Channel
+        (Topic) on which events get published 
+        \item Messages – Receiver owns the Message payload and the underlying Channel
+        (Queue) on which messages are published
+    \end{itemize}
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{event_message_table.png}
+    \end{Figure}
 \end{multicols*}
 \end{document}
