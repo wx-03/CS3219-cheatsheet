@@ -2159,7 +2159,7 @@
 
     \textbf{Topic vs queue}
 
-    Event sent to topic, message sent to queueu
+    Event sent to topic, message sent to queue
 
     \begin{itemize}
         \item Topics
@@ -2199,5 +2199,24 @@
        \centering
        \includegraphics[width=\linewidth]{event_message_table.png}
     \end{Figure}
+
+    \textbf{Persistent vs transient communication}
+
+    \begin{itemize}
+        \item Persistent communication (aka store-and-forward delivery)
+        \begin{itemize}
+            \item Messages are stored at each intermediate hop along the way until
+            the next node is ready to take delivery of the message.
+            \item Examples: email systems (POP -- Post Office Protocol)
+        \end{itemize}
+        \item Transient communication
+        \begin{itemize}
+            \item Messages are buffered only for small periods of time (as long as
+            sending/receiving applications are executing).
+            \item If the message cannot be delivered or the next host is down, it is discarded
+            \item Needs sender and receiver to be active
+            \item Example: Typical network router (general TCP/IP communication).
+        \end{itemize}
+    \end{itemize}
 \end{multicols*}
 \end{document}
