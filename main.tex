@@ -1,7 +1,7 @@
 \documentclass[landscape,a4paper]{extarticle}
 \usepackage{caption}
 \usepackage{multicol}
-\usepackage[top=1em,bottom=1em,left=1em,right=1em]{geometry}
+\usepackage[margin=6pt]{geometry}
 \usepackage[framemethod=tikz]{mdframed}
 \usepackage{microtype}
 \usepackage{pdfpages}
@@ -24,7 +24,7 @@
 
 \newenvironment{Figure}
   {\par\noindent\minipage{\linewidth}}
-  {\endminipage\par\medskip}
+  {\endminipage\par\vspace{1pt}}
   
 % Remove caption labels
 \captionsetup{labelformat=empty,labelsep=none}
@@ -46,8 +46,9 @@
 }
 
 \begin{document}
-\fontsize{6}{7}\selectfont
+\fontsize{4}{4.65}\selectfont
 \fontfamily{qhv}\selectfont
+\setlength{\columnsep}{6pt}
 \begin{multicols*}{5}
     \uline{\textbf{Lecture 1 - Software Dev Processes}}
 
@@ -66,58 +67,33 @@
         \begin{itemize}
             \item Digital natives (consuming technology)
         \end{itemize}
-        \item Responses: R\&D in 
-        \begin{itemize}
-            \item Parallel processing
-            \item Cloud computing
-            \item Data analytics
-            \item Security
-            \item IoT
-            \item Edge computing
-            \item Devops, CI, CD
-            \item Microservices
-        \end{itemize}
+        \item Responses: R\&D in Parallel processing, Cloud computing, Data analytics, Security, IoT, Edge computing, Devops, CI, CD, Microservices
     \end{itemize}
 
     \textbf{Types of applications}
     \begin{itemize}
-        \item Computation \& response
-        \begin{itemize}
-            \item Real-time
-            \item Concurrent
-            \item Distributed
-        \end{itemize}
-        \item Nature of code \& data
-        \begin{itemize}
-            \item Closed-source
-            \item Open-source
-            \item Open-content
-        \end{itemize}
-        \item Deployment mode
-        \begin{itemize}
-            \item Desktop
-            \item Embedded \& edge
-            \item Cloud-native
-        \end{itemize}
+        \item Computation \& response: Real-time / concurrent / distributed
+        \item Nature of code \& data: Closed-source / open-source / open-content
+        \item Deployment mode: Desktop / embedded \& edge / cloud-native
     \end{itemize}
 
     \textbf{Cloud Computing Applications}
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{cloud_computing applications.png}
-    \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{cloud_computing applications.png}
+    % \end{Figure}
 
     \begin{itemize}
         \item Software infrastructure hosted on an external data center
-        \begin{itemize}
-            \item Software / services delivered over the internet
-            \item Different models - IaaS (infrastructure), PaaS (platform), SaaS (software)
-        \end{itemize}
+        % \begin{itemize}
+            % \item Software / services delivered over the internet
+            % \item Different models - IaaS (infrastructure), PaaS (platform), SaaS (software)
+        % \end{itemize}
         \item Comprises resources, infrastructure, and tools hosted by vendors
         \item Cloud-enabled: legacy enterprise applications designed for local datacentres, but modified to run on the cloud
-        \begin{itemize}
-            \item Retain most features as the legacy system
-        \end{itemize}
+        % \begin{itemize}
+        %     \item Retain most features as the legacy system
+        % \end{itemize}
     \end{itemize}
 
     \textbf{Cloud-native applications}
@@ -125,36 +101,36 @@
         \item Cloud native is the software approach of building, deploying, and managing modern applications
               in cloud computing environments.
         \item Characteristic features of cloud-native applications:
-        \begin{itemize}
-            \item Immutable infrastructure
-            \item Microservices-based applications
-            \item API driven
-            \item Service mesh
-            \item Containers
-            \item Dynamically managed
-        \end{itemize}
+        % \begin{itemize}
+        %     \item Immutable infrastructure
+        %     \item Microservices-based applications
+        %     \item API driven
+        %     \item Service mesh
+        %     \item Containers
+        %     \item Dynamically managed
+        % \end{itemize}
         \item Cloud-native development: CI/CD, DevOps, Serverless computing
     \end{itemize}
 
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{monolithic_web-app_example.png}
-    \end{Figure}
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{cloud-native_app_example.png}
-    \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{monolithic_web-app_example.png}
+    % \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{cloud-native_app_example.png}
+    % \end{Figure}
 
-    \textbf{Cloud-native applciation stack}
+    % \textbf{Cloud-native applciation stack}
 
-    \begin{itemize}
-        \item Infrastructure layer
-        \item Provisioning layer
-        \item Runtime layer
-        \item Ochestration and management layer
-        \item Application definition and development layer
-        \item Observability and analysis tools
-    \end{itemize}
+    % \begin{itemize}
+    %     \item Infrastructure layer
+    %     \item Provisioning layer
+    %     \item Runtime layer
+    %     \item Ochestration and management layer
+    %     \item Application definition and development layer
+    %     \item Observability and analysis tools
+    % \end{itemize}
 
     \textbf{Software delivery and deployment}
     
@@ -169,41 +145,41 @@
     \begin{itemize}
         \item Integration of the internet and related advances
         \begin{itemize}
-            \item Virtual worldwide marketplace
-            \item Considerations: shift towards cloud-nativity
+            % \item Virtual worldwide marketplace
+            % \item Considerations: shift towards cloud-nativity
             \item \textit{Quality attribute: Portability}
         \end{itemize}
         \item Large-scale content delivery
         \begin{itemize}
-            \item Transfer data/information between various end-points
-            \item Considerations: location, number of end-points, quality of service
+            % \item Transfer data/information between various end-points
+            % \item Considerations: location, number of end-points, quality of service
             \item \textit{Quality attribute: Availability, performance}
         \end{itemize}
         \item Heterogenous platforms
         \begin{itemize}
-            \item Variety of OS/Browser/Platform combinations
-            \item Considerations: Coexistence of platforms and interoperability between platforms
+            % \item Variety of OS/Browser/Platform combinations
+            % \item Considerations: Coexistence of platforms and interoperability between platforms
             \item \textit{Quality attribute: Interoperability}
         \end{itemize}
         \item Dependency and change management
         \begin{itemize}
-            \item Multiple components have interdependencies 
-            \begin{itemize}
-                \item ``uses'' relationship
-            \end{itemize}
-            \item Considerations: configurations, version changes (within and outside components), compatibility
+            % \item Multiple components have interdependencies 
+            % \begin{itemize}
+            %     \item ``uses'' relationship
+            % \end{itemize}
+            % \item Considerations: configurations, version changes (within and outside components), compatibility
             \item \textit{Quality attribute: Maintainability}
         \end{itemize}
         \item Coordination \& communication among components
         \begin{itemize}
-            \item Computations among components need coordination
-            \item Considerations: API design, nature (synchronous/async) of communication
+            % \item Computations among components need coordination
+            % \item Considerations: API design, nature (synchronous/async) of communication
             \item \textit{Quality attribute: Performance}
         \end{itemize}
         \item Security
         \begin{itemize}
-            \item Requirements of privacy, authentication, authorization, and integrity
-            \item Considerations: mechanisms for encryption, authentication \& authorization management, attribution
+            % \item Requirements of privacy, authentication, authorization, and integrity
+            % \item Considerations: mechanisms for encryption, authentication \& authorization management, attribution
             \item \textit{Quality attribute: Security, usability}
         \end{itemize}
     \end{itemize}
@@ -379,23 +355,26 @@
 
     \textbf{CI/CD Definitions}
 
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{CI_CD_definitions.png}
-    \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{CI_CD_definitions.png}
+    % \end{Figure}
 
     \textbf{Continuous delivery and deployment}
 
-    The ability to get changes of all types (new features, config changes, bug fixes, experiments) into production,
-    or into the hands of users, safely and quickly in a sustainable way.
+    % The ability to get changes of all types (new features, config changes, bug fixes, experiments) into production,
+    % or into the hands of users, safely and quickly in a sustainable way.
 
     Benefits:
     \begin{itemize}
-        \item Low-risk releases (human error in the process of deploying is reduced, small portions
-        delivered continuously and can get feedback from consumers)
+        \item Low-risk releases
+        % (human error in the process of deploying is reduced, small portions
+        % delivered continuously and can get feedback from consumers)
         \item Faster time to market and early feedback
-        \item Higher quality (continuous feedback $\rightarrow$ detect bugs earlier and fix earlier)
-        \item Lower cost (saving man-hours due to automation, bugs late in the cycle are expensive)
+        \item Higher quality
+        % (continuous feedback $\rightarrow$ detect bugs earlier and fix earlier)
+        \item Lower cost
+        % (saving man-hours due to automation, bugs late in the cycle are expensive)
     \end{itemize}
 
     \textbf{Continuous delivery}: Software \uline{can be} released into prod at any given time
@@ -426,10 +405,10 @@
         \item Some using old version, some using new version
     \end{itemize}
 
-    \begin{Figure}
-       \centering
-       \includegraphics[width=0.8\linewidth]{rolling_deployment.png}
-    \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=0.8\linewidth]{rolling_deployment.png}
+    % \end{Figure}
 
     \uline{Blue/Green deployment}
     \begin{itemize}
@@ -441,10 +420,10 @@
     \end{itemize}
     Example: Amazon e-commerce
 
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{blue_green.png}
-    \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{blue_green.png}
+    % \end{Figure}
 
     \uline{Canary deployment}
 
@@ -462,20 +441,21 @@
     The set of practices intends to reduce the time between committing a change to a system, and the change
     being placed into normal production while ensuring high quality.
 
-    \textbf{DevOps pipeline} is a set of automated processes and tools that allows developers
-    and operations professionals to collaborate on building and deploying code to a production environment.
+    % \textbf{DevOps pipeline} is a set of automated processes and tools that allows developers
+    % and operations professionals to collaborate on building and deploying code to a production environment.
 
     \textbf{Benefits of DevOps}
 
     \begin{itemize}
         \item \textbf{Speed of delivery}: The model enables the dev and ops teams to deliver faster
-        for customers. Practices of CI/CD that automate the software release process, from build to deploy
-        can quicker release new features and fix bugs.
+        for customers.
+        % Practices of CI/CD that automate the software release process, from build to deploy
+        % can quicker release new features and fix bugs.
         \item \textbf{Reliability}: CI/CD ensure testing that each change is functional and safe.
-        Monitoring and logging help stay informed of performance in real-time. These contribute
-        to more reliable delivery and positive experience of end-users.
-        \item \textbf{Scale}: Operating and managing infrastructure and development processes with 
-        automation and consistency help improve scalability. Infrastructure as code helps manage dev, testing,
+        Monitoring and logging help stay informed of performance in real-time.
+        % These contribute to more reliable delivery and positive experience of end-users.
+        \item \textbf{Scale}:
+        Automation and consistency help improve scalability. Infrastructure as code helps manage dev, testing,
         and prod envs in a repeatable and more efficient manner.
         \item \textbf{Improved collaboration}: Dev and ops teams collaborate closely, share responsibilities, and workflows.
         This reduces inefficiencies and saves time (e.g. reduced handover periods between dev and ops)
@@ -504,14 +484,14 @@
     Observation: vulnerabilities are caused by a single repeating pattern $\rightarrow$ solution is
     to exploit ML (+ expert knowledge) to identify such patterns
 
-    Mechanism components:
-    \begin{itemize}
-        \item Encoded expert knowledge
-        \item Large volumes of weak evidence
-        \item Pattern detection
-        \item Deductive and inductive reasoning
-        \item Create higher-level features
-    \end{itemize}
+    % Mechanism components:
+    % \begin{itemize}
+    %     \item Encoded expert knowledge
+    %     \item Large volumes of weak evidence
+    %     \item Pattern detection
+    %     \item Deductive and inductive reasoning
+    %     \item Create higher-level features
+    % \end{itemize}
 
     \textbf{Collaboration}
     \begin{itemize}
@@ -666,32 +646,32 @@
         \begin{itemize}
             \item Descriptions of current or competing products
             \item Standards or regulations
-            \item help desk problem reports
+            \item Help desk problem reports
         \end{itemize}
         \item Interviews
-        \begin{itemize}
-            \item Focus groups
-            \item Use case workshops
-            \item Product champions as key customer rep
-        \end{itemize}
+        % \begin{itemize}
+        %     \item Focus groups
+        %     \item Use case workshops
+        %     \item Product champions as key customer rep
+        % \end{itemize}
         \item Questionnaires and marketing surveys
-        \begin{itemize}
-            \item Run a pilot first - difficult to ask clear questions
-        \end{itemize}
+        % \begin{itemize}
+        %     \item Run a pilot first - difficult to ask clear questions
+        % \end{itemize}
         \item Event-response tables
         \begin{itemize}
             \item Identify external stimuli and describe system responses
         \end{itemize}
         \item Observation - watch users do their jobs
-        \begin{itemize}
-            \item Create workflow diagrams
-            \item "Day in the life" studies
-            \item Look at what information the user has when performing a particular task
-        \end{itemize}
+        % \begin{itemize}
+        %     \item Create workflow diagrams
+        %     \item "Day in the life" studies
+        %     \item Look at what information the user has when performing a particular task
+        % \end{itemize}
         \item Prototyping
-        \begin{itemize}
-            \item Useful for requirements, design, and implementation
-        \end{itemize}
+        % \begin{itemize}
+        %     \item Useful for requirements, design, and implementation
+        % \end{itemize}
     \end{itemize}
     \textbf{FR vs NFR}
 
@@ -743,10 +723,10 @@
         \item Configuration: Topology or structure
     \end{itemize}
 
-    \begin{Figure}
-        \centering
-        \includegraphics[width=\linewidth]{control_data_flow.png}
-    \end{Figure}
+    % \begin{Figure}
+    %     \centering
+    %     \includegraphics[width=\linewidth]{control_data_flow.png}
+    % \end{Figure}
 
     \textbf{Control flow}
     \begin{itemize}
@@ -768,17 +748,17 @@
         \item Point-to-point
     \end{itemize}
     A message is some data sent to a specific address.
-    \begin{itemize}
-        \item In message-driven systems, each component has a unique address to which other components can send messages
-        \item Each component, or recipient, awaits messages and reacts to them
-    \end{itemize}
+    % \begin{itemize}
+    %     \item In message-driven systems, each component has a unique address to which other components can send messages
+    %     \item Each component, or recipient, awaits messages and reacts to them
+    % \end{itemize}
     An event is some data emitted from a component for anyone listening to consume
-    \begin{itemize}
-        \item An event is emitted by a component when its state changes - record of something that has happened 
-        \item They are immutable (cannot be changed or deleted)
-        \item They are ordered in the sequence of their creation
-        \item Sent to the publishing infrastructure, where consumers may later retrieve it
-    \end{itemize}
+    % \begin{itemize}
+    %     \item An event is emitted by a component when its state changes - record of something that has happened 
+    %     \item They are immutable (cannot be changed or deleted)
+    %     \item They are ordered in the sequence of their creation
+    %     \item Sent to the publishing infrastructure, where consumers may later retrieve it
+    % \end{itemize}
 
     \textbf{Principle of Modularity}
 
@@ -788,113 +768,71 @@
         \item A way to manage the complexity of a problem by breaking them down to smaller manageable modules 
     \end{itemize}
     
-    \textbf{Horizontal vs vertical slicing}
+    \textbf{Horizontal (technical concern) vs vertical slicing (business concern / domain)}
 
     \begin{Figure}
         \centering
-        \includegraphics[width=\linewidth]{horizontal_slicing.png}        
+        \includegraphics[width=\linewidth]{slicing.png}        
     \end{Figure}
 
-    \begin{Figure}
-        \centering
-        \includegraphics[width=\linewidth]{vertical_slicing.png}        
-    \end{Figure}
+    % \begin{Figure}
+    %     \centering
+    %     \includegraphics[width=\linewidth]{vertical_slicing.png}        
+    % \end{Figure}
 
     \textbf{Types of cohesion}
 
     \begin{itemize}
-        \item Functional
-        \begin{itemize}
-            \item Facilities perform only one computation with no side effects
-        \end{itemize}
-        \item Layer
-        \begin{itemize}
-            \item Related services are kept together, everything else is kept out, and there is a strict hierarchy in which higher-level services can access only lower-level services. Accessing a service may result in side effects
-        \end{itemize}
-        \item Communicational
-        \begin{itemize}
-            \item Facilities for operating ont he same data are kept together
-        \end{itemize}
-        \item Sequential
-        \begin{itemize}
-            \item A set of procedures, which work in sequence to perform some computation, are kept together. Output is from one input to the next.
-        \end{itemize}
-        \item Procedural
-        \begin{itemize}
-            \item A set of procedures, which are called one after another, are kept together
-        \end{itemize}
-        \item Temporal
-        \begin{itemize}
-            \item Procedures used in the same general phase of execution, such as initialization or termination, are kept together
-        \end{itemize}
-        \item Utility
-        \begin{itemize}
-            \item Related utilities are kept together, when there is no way to group them using a stronger form of cohesion
-        \end{itemize}
+        \item Functional: Facilities perform only one computation with no side effects
+        \item Layer: Related services are kept together, everything else is kept out, and there is a strict hierarchy in which higher-level services can access only lower-level services. Accessing a service may result in side effects
+        \item Communicational: Facilities for operating ont he same data are kept together
+        \item Sequential: A set of procedures, which work in sequence to perform some computation, are kept together. Output is from one input to the next.
+        \item Procedural: A set of procedures, which are called one after another, are kept together
+        \item Temporal Procedures used in the same general phase of execution, such as initialization or termination, are kept together
+        \item Utility: Related utilities are kept together, when there is no way to group them using a stronger form of cohesion
     \end{itemize}
 
     \textbf{Types of coupling}
     \begin{itemize}
-        \item Content
-        \begin{itemize}
-            \item Component modifies internal data of another
-        \end{itemize}
-        \item Common / global
-        \begin{itemize}
-            \item Using global variables; all modules using the global variable are coupled
-        \end{itemize}
-        \item Control
-        \begin{itemize}
-            \item One module (A) directly controls the other (B) by passing information on what B should do; e.g., using a ``flag'' that defines what B should do
-        \end{itemize}
-        \item Data
-        \begin{itemize}
-            \item One module sharing data with another module; e.g., via passing parameters
-        \end{itemize}
-        \item External
-        \begin{itemize}
-            \item A dependency exists to elements outside the scope of the system, such as the operating system, shared libraries or the hardware.
-        \end{itemize}
-        \item Temporal
-        \begin{itemize}
-            \item Two actions are bundled together just because they happen to occur at the same time
-        \end{itemize}
-        \item Inclusion / import
-        \begin{itemize}
-            \item Including a tile or importing a package
-        \end{itemize}
+        \item Content: Component modifies internal data of another
+        \item Common / global: Using global variables; all modules using the global variable are coupled
+        \item Control: One module (A) directly controls the other (B) by passing information on what B should do; e.g., using a ``flag'' that defines what B should do
+        \item Data: One module sharing data with another module; e.g., via passing parameters
+        \item External: A dependency exists to elements outside the scope of the system, such as the operating system, shared libraries or the hardware.
+        \item Temporal: Two actions are bundled together just because they happen to occur at the same time
+        \item Inclusion / import: Including a tile or importing a package
     \end{itemize}
 
     \textbf{Architecture styles}
-    \begin{enumerate}
-        \item How is the code divided?
-        \begin{itemize}
-            \item Technical concern (horizontal)
-            \begin{itemize}
-                \item Focuses on the \textbf{separation of concerns}
-                \item May align with the team's expertise (e.g. frontend, backend, db administrator)
-            \end{itemize}
-            \item Domain (business concern) (vertical)
-            \begin{itemize}
-                \item Aligned with the domain (business concern)
-                \item Logical components map to the problem (e.g. customer, payment, shipping)
-            \end{itemize}
-        \end{itemize}
-        \item How is the system deployed?
-        \begin{itemize}
-            \item Single deployed unit (monolithic)
-            \begin{itemize}
-                \item Deploy all logical components that make up the application as one unit
-                \item Application runs as one process
-            \end{itemize}
-            \item Distributed units
-            \begin{itemize}
-                \item Application consists of independent logical components
-                \item Logical components run as individual processes
-                \item Communicate over the network
-            \end{itemize}
-        \end{itemize}
-    \end{enumerate}
+    % \begin{enumerate}
+    %     \item How is the code divided?
+    %     \begin{itemize}
+    %         \item Technical concern (horizontal)
+    %         % \begin{itemize}
+    %         %     \item Focuses on the \textbf{separation of concerns}
+    %         %     \item May align with the team's expertise (e.g. frontend, backend, db administrator)
+    %         % \end{itemize}
+    %         \item Domain (business concern) (vertical)
+    %         % \begin{itemize}
+    %         %     \item Aligned with the domain (business concern)
+    %         %     \item Logical components map to the problem (e.g. customer, payment, shipping)
+    %         % \end{itemize}
+    %     \end{itemize}
+    %     \item How is the system deployed?
+    %     \begin{itemize}
+    %         \item Single deployed unit (monolithic)
+    %         \begin{itemize}
+    %             \item Deploy all logical components that make up the application as one unit
+    %             \item Application runs as one process
+    %         \end{itemize}
+    %         \item Distributed units
+    %         \begin{itemize}
+    %             \item Application consists of independent logical components
+    %             \item Logical components run as individual processes
+    %             \item Communicate over the network
+    %         \end{itemize}
+    %     \end{itemize}
+    % \end{enumerate}
 
     \begin{Figure}
         \centering
@@ -903,153 +841,153 @@
 
     \textbf{\uline{Cloud-native sharing}}
 
-    A cloud is an abstraction. A cloud is a data centre (a bunch of servers). 
+    % A cloud is an abstraction. A cloud is a data centre (a bunch of servers). 
 
-    Cloud native vs cloud computing:
+    % Cloud native vs cloud computing:
 
-    \textbf{Cloud computing:} through eos, obtain infra at low cost and provide throughout the world
+    % \textbf{Cloud computing:} through eos, obtain infra at low cost and provide throughout the world
 
-    \begin{itemize}
-        \item Resource pooling
-        \item Broad network access
-        \item On-demand self-service
-        \item Rapid elasticity
-        \item Pay as you go
-        \item Measured service
-        \item Scale as you need. if need more js pay more then provider can provide more. if need less js scale back and pay accordingly
-        \item Operational expenditure model (similar to phone bills)
-    \end{itemize}
+    % \begin{itemize}
+    %     \item Resource pooling
+    %     \item Broad network access
+    %     \item On-demand self-service
+    %     \item Rapid elasticity
+    %     \item Pay as you go
+    %     \item Measured service
+    %     \item Scale as you need. if need more js pay more then provider can provide more. if need less js scale back and pay accordingly
+    %     \item Operational expenditure model (similar to phone bills)
+    % \end{itemize}
 
-    \textbf{Cloud native:} 
-    \begin{itemize}
-        \item Architecture
-        \item Applications
-        \item Services
-    \end{itemize}
+    % \textbf{Cloud native:} 
+    % \begin{itemize}
+    %     \item Architecture
+    %     \item Applications
+    %     \item Services
+    % \end{itemize}
 
-    Cloud native dev is an approach to building and running applications that exploits the advantages of cloud computing
+    % Cloud native dev is an approach to building and running applications that exploits the advantages of cloud computing
 
-    Scalable, loosely coupled, resilient, manageable, observable
+    % Scalable, loosely coupled, resilient, manageable, observable
 
-    Containers, service meshes, microservices, immutable infra, declarative APIs enable the technology to be cloud-native
+    % Containers, service meshes, microservices, immutable infra, declarative APIs enable the technology to be cloud-native
 
-    \textbf{Problem facing now:}
+    % \textbf{Problem facing now:}
 
-    \begin{itemize}
-        \item Cannot write sw fast enough
-        \begin{itemize}
-            \item How can we respond to mkt changes and business needs?
-            \item How can we ensure our service is always available for users?
-            \item How can we provide high quality of service to our users?
-        \end{itemize}
-    \end{itemize}
+    % \begin{itemize}
+    %     \item Cannot write sw fast enough
+    %     \begin{itemize}
+    %         \item How can we respond to mkt changes and business needs?
+    %         \item How can we ensure our service is always available for users?
+    %         \item How can we provide high quality of service to our users?
+    %     \end{itemize}
+    % \end{itemize}
 
-    \textbf{Design considerations for distributed apps}
+    % \textbf{Design considerations for distributed apps}
 
-    \begin{itemize}
-        \item An app should not be tied to a specific host or network
-        \item The end user should not be affected by a hw or sw failure
-        \item An app should still be accessible as its workload increases
-        \item There should not be any downtime when rolling out new updates to the app
-    \end{itemize}
+    % \begin{itemize}
+    %     \item An app should not be tied to a specific host or network
+    %     \item The end user should not be affected by a hw or sw failure
+    %     \item An app should still be accessible as its workload increases
+    %     \item There should not be any downtime when rolling out new updates to the app
+    % \end{itemize}
 
-    \textbf{What is a microservice?}
+    % \textbf{What is a microservice?}
 
-    Use a divide-and-conquer method
+    % Use a divide-and-conquer method
 
-    \textbf{Limitations of monolith}
-    \begin{itemize}
-        \item One unit of deployment
-        \item All functionalities and processes are tightly coupled
-        \item Running as single service
-        \item Adding new featuers becomes more complex over time
-        \item Lock-in to a particular tech stack
-        \item Low fault tolerance
-        \item Scaling limitations
-    \end{itemize}
+    % \textbf{Limitations of monolith}
+    % \begin{itemize}
+    %     \item One unit of deployment
+    %     \item All functionalities and processes are tightly coupled
+    %     \item Running as single service
+    %     \item Adding new featuers becomes more complex over time
+    %     \item Lock-in to a particular tech stack
+    %     \item Low fault tolerance
+    %     \item Scaling limitations
+    % \end{itemize}
 
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{monolith_diagram.png}
-    \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{monolith_diagram.png}
+    % \end{Figure}
 
-    \textbf{Microservices}
+    % \textbf{Microservices}
 
-    \begin{itemize}
-        \item Independently deployable services modeled around a business domain
-        \item Small and lightweight
-        \item Communicate with one another via APIs using standard network protocols (HTTP, AMQP, etc.)
-        \item Technology agnostic (having an unbiased approach to tools and systems, where software or strategies are designed to work across multiple platforms, languages, or vendors without being tied to just one.)
-        \item Benefits:
-        \begin{itemize}
-            \item Faster startup time
-            \item Better testability
-            \item Independent deployability
-            \item Independent scalability
-            \item Improved fault isolation
-            \item Technology agnostic
-        \end{itemize}
-    \end{itemize}
+    % \begin{itemize}
+    %     \item Independently deployable services modeled around a business domain
+    %     \item Small and lightweight
+    %     \item Communicate with one another via APIs using standard network protocols (HTTP, AMQP, etc.)
+    %     \item Technology agnostic (having an unbiased approach to tools and systems, where software or strategies are designed to work across multiple platforms, languages, or vendors without being tied to just one.)
+    %     \item Benefits:
+    %     \begin{itemize}
+    %         \item Faster startup time
+    %         \item Better testability
+    %         \item Independent deployability
+    %         \item Independent scalability
+    %         \item Improved fault isolation
+    %         \item Technology agnostic
+    %     \end{itemize}
+    % \end{itemize}
 
-    Each ms should hv its own db
+    % Each ms should hv its own db
 
-    \textbf{New problem created}: Where to host these microservices?
+    % \textbf{New problem created}: Where to host these microservices?
 
-    Originally in monolithic system, the app was sitting on an OS or VM. Admin just need to focus on this monolithic app.
+    % Originally in monolithic system, the app was sitting on an OS or VM. Admin just need to focus on this monolithic app.
 
-    Now got many ms running at the same time, so VM for each ms or all ms in one VM?
+    % Now got many ms running at the same time, so VM for each ms or all ms in one VM?
 
-    If all ms in one VM, if VM goes down then all ms go down. 
+    % If all ms in one VM, if VM goes down then all ms go down. 
 
-    But if 1 VM for each ms, then overkill cuz each ms shd be optimised to be lightweight.
+    % But if 1 VM for each ms, then overkill cuz each ms shd be optimised to be lightweight.
 
-    \textbf{Containers}
+    % \textbf{Containers}
 
-    Box with app, language runtime / interpreter / compiler, app libraries and dependencies
+    % Box with app, language runtime / interpreter / compiler, app libraries and dependencies
 
-    Mitigate dependency btwn app and ext. env
+    % Mitigate dependency btwn app and ext. env
 
-    \begin{itemize}
-        \item Separation of responsibility
-        \item Workload portability
-        \item Application isolation
-        \begin{itemize}
-            \item If anyt fails, can pinpoint where the error is from
-        \end{itemize}
-        \item Greater resource efficiency
-        \item Improved developer productivity
-    \end{itemize}
+    % \begin{itemize}
+    %     \item Separation of responsibility
+    %     \item Workload portability
+    %     \item Application isolation
+    %     \begin{itemize}
+    %         \item If anyt fails, can pinpoint where the error is from
+    %     \end{itemize}
+    %     \item Greater resource efficiency
+    %     \item Improved developer productivity
+    % \end{itemize}
 
-    So makes sense for each ms to be run in one container. Then multiple containers in one VM.
+    % So makes sense for each ms to be run in one container. Then multiple containers in one VM.
 
-    \textbf{Container Sprawl}
+    % \textbf{Container Sprawl}
 
-    Containers are stateless in nature, lifetime is not consistent.
+    % Containers are stateless in nature, lifetime is not consistent.
 
-    Therefore use \textbf{container orchestration}
+    % Therefore use \textbf{container orchestration}
 
-    \begin{itemize}
-        \item Service discovery and load balancing
-        \item Storage orchestration
-        \item Automated rollouts and rollbackcs
-        \item Auto-scaling
-        \item Self-healing
-        \item ...
-    \end{itemize}
+    % \begin{itemize}
+    %     \item Service discovery and load balancing
+    %     \item Storage orchestration
+    %     \item Automated rollouts and rollbackcs
+    %     \item Auto-scaling
+    %     \item Self-healing
+    %     \item ...
+    % \end{itemize}
 
-    \textbf{Kubernetes} is a container orchestration platform
+    % \textbf{Kubernetes} is a container orchestration platform
 
-    Environment for running distributed apps on containers at scale
+    % Environment for running distributed apps on containers at scale
 
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{kubernetes_diag.png}
-    \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{kubernetes_diag.png}
+    % \end{Figure}
 
-    Can treat hardware resources as a black box, js nd to focus on building the
-    app and deploying it, the platform will do the rest
+    % Can treat hardware resources as a black box, js nd to focus on building the
+    % app and deploying it, the platform will do the rest
 
-    https://landscape.cncf.io/?view-mode=grid
+    % https://landscape.cncf.io/?view-mode=grid
 
     \textbf{\uline{Lecture 6 - Software Architecture}}
 
@@ -1091,7 +1029,7 @@
 
     \begin{Figure}
        \centering
-       \includegraphics[width=0.4\linewidth]{layered_architecture.png}
+       \includegraphics[width=0.3\linewidth]{layered_architecture.png}
     \end{Figure}
 
     Buys:
@@ -1121,11 +1059,11 @@
     \begin{itemize}
         \item Linear
         \item Data enters the system and flows through the components one at a time until the data is assigned to some final destination (data sink)
-        \item Components: Filters, data source, data sink; each component has
-        \begin{itemize}
-            \item Set of inputs (read)
-            \item Set of outputs (produce)
-        \end{itemize}
+        % \item Components: Filters, data source, data sink; each component has
+        % \begin{itemize}
+        %     \item Set of inputs (read)
+        %     \item Set of outputs (produce)
+        % \end{itemize}
         \item Filter:
         \begin{itemize}
             \item Transforms the input streams
@@ -1146,10 +1084,10 @@
        \includegraphics[width=\linewidth]{pipe_and_filter.png}
     \end{Figure}
 
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{pipe_and_filter_2.png}
-    \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{pipe_and_filter_2.png}
+    % \end{Figure}
 
     Buys:
 
@@ -1178,10 +1116,10 @@
 
     By feature
 
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{modular_monolith.png}
-    \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{modular_monolith.png}
+    % \end{Figure}
 
     Once the individual domains are separate processes, it becomes microservices
 
@@ -1229,7 +1167,7 @@
 
     \begin{Figure}
        \centering
-       \includegraphics[width=\linewidth]{mvc_sd.png}
+       \includegraphics[width=0.75\linewidth]{mvc_sd.png}
     \end{Figure}
 
     Benefits:
@@ -1237,11 +1175,11 @@
     \begin{itemize}
         \item SoC - results in Modularity
         \begin{itemize}
-            \item output / UI presentation separated from user input handling
-            \item Output and user input separated from application state and transaction processing
-            \begin{itemize}
-                \item Specifically, SoC between data storage, data handling, data visualization and user interaction
-            \end{itemize}
+            \item Output / UI presentation separated from user input handling, and
+            application state and transaction handling
+            % \begin{itemize}
+            %     \item Specifically, SoC between data storage, data handling, data visualization and user interaction
+            % \end{itemize}
         \end{itemize}
         \item Facilitates extensibility
         \begin{itemize}
@@ -1338,24 +1276,17 @@
     \begin{itemize}
         \item Architectural style for distributed hypermedia systems
         \item A set of constraints
-        \item Focus on improving:
-        \begin{itemize}
-            \item Performance and scalability
-            \item Simplicity of interaction
-            \item Modifiability
-            \item Reliability
-            \item Extensibility
-        \end{itemize}
+        \item Focus on improving: Performance and scalability, simplicity of interaction, modifiability, reliability, extensibility
         \item Not an architecture by itself
-        \item Deefines constraints for transferring, accessing, and manipulating textual data representations (of hyypermedia) in a stateless manner across a network of systems
-        \begin{itemize}
-            \item Set of rules to be used for creating web services
-        \end{itemize}
+        \item Defines constraints for transferring, accessing, and manipulating textual data representations (of hyypermedia) in a stateless manner across a network of systems
+        % \begin{itemize}
+        %     \item Set of rules to be used for creating web services
+        % \end{itemize}
         \item Intention: Provide uniform interoperability, between different applications on the internet
         \item HTTP to request access and use data
-        \begin{itemize}
-            \item Exploits HTTP's native capabilities, such as GET, PUT, POST, DELETE
-        \end{itemize}
+        % \begin{itemize}
+        %     \item Exploits HTTP's native capabilities, such as GET, PUT, POST, DELETE
+        % \end{itemiz}
     \end{itemize}
 
     \uline{6 REST arhitecture constraints:}
@@ -1428,10 +1359,10 @@
         \item (-) overall system complexity increases
     \end{itemize}
 
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{layered_system.png}
-    \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{layered_system.png}
+    % \end{Figure}
 
     \uline{Constraint: uniform interface}
 
@@ -1446,11 +1377,11 @@
         \end{itemize}
         \item Should be efficient for large-grained hypermedia data transfer
         \item Exploits HTTP/HTTPS requests and responses
-        \begin{itemize}
-            \item Requests: GET, PUT, POST, DELETE
-            \item Responses: HTTP status codes (e.g. 200 OK, 404 NOT FOUND)
-            \item Use the HTTP body to transfer the resource representation
-        \end{itemize}
+        % \begin{itemize}
+        %     \item Requests: GET, PUT, POST, DELETE
+        %     \item Responses: HTTP status codes (e.g. 200 OK, 404 NOT FOUND)
+        %     \item Use the HTTP body to transfer the resource representation
+        % \end{itemize}
         \item Anything can be a resource (resource-based)
         \begin{itemize}
             \item Key abstraction of information in REST
@@ -1497,17 +1428,17 @@
             \end{itemize}
         \end{itemize}
     \end{itemize}
-    \begin{verbatim}
-    {
-        "id": 123,
-        "status": "PAID",
-        "links": {
-            "self": "/orders/123",
-            "cancel": "/orders/123/cancellation",
-            "refund": "/orders/123/refunds"
-        }
-    }
-    \end{verbatim}
+    % \begin{verbatim}
+    % {
+    %     "id": 123,
+    %     "status": "PAID",
+    %     "links": {
+    %         "self": "/orders/123",
+    %         "cancel": "/orders/123/cancellation",
+    %         "refund": "/orders/123/refunds"
+    %     }
+    % }
+    % \end{verbatim}
 
     Client does not need to know in advance that a paid order can be cancelled or refunded, or guess the URL structure.
     The server provides this information directly. 
@@ -1517,6 +1448,11 @@
     (Optionally) allow client functionality to be extended by downloading executable code 
     (e.g. applets, js code)
 
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{REST_alternatives.png}
+    \end{Figure}
+
     \textbf{Advantages and disadvantages of REST}
 
     \begin{itemize}
@@ -1524,9 +1460,9 @@
         \begin{itemize}
             \item Systems that are less tightly coupled (uniform interface with
             self-contained messages $\Rightarrow$ depend only on the interface, not on internal implementation details)
-            \begin{itemize}
-                \item Allows for swapping, upgrading, or replacing components without affecting the system
-            \end{itemize}
+            % \begin{itemize}
+            %     \item Allows for swapping, upgrading, or replacing components without affecting the system
+            % \end{itemize}
             \item Provides scalability, usability, accessibility, and
             
             mashup-ability
@@ -1541,11 +1477,6 @@
             \item Using URI may degrade efficiency, since information is transferred in a standardized form rather than one which is specific to an application's needs.
         \end{itemize}
     \end{itemize}
-
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{REST_alternatives.png}
-    \end{Figure}
 
     \textbf{\uline{Lecture 7 - Microservice Architecture}}
 
@@ -1635,17 +1566,17 @@
 
     Synchronous communication patterns: RESTful API over HTTPs, gRPC services, GraphQL interfaces
 
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{synchronous_communication.png}
-    \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{synchronous_communication.png}
+    % \end{Figure}
 
     Asynchronous communication patterns: Event based; e.g., publish-subscribe events
 
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{asynchronous_communication.png}
-    \end{Figure}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{asynchronous_communication.png}
+    % \end{Figure}
 
     \uline{Buys}
 
@@ -1716,7 +1647,7 @@
     \textbf{E.g. Domain: online retailer}
     \begin{Figure}
        \centering
-       \includegraphics[width=0.9\linewidth]{subdomains.png}
+       \includegraphics[width=0.6\linewidth]{subdomains.png}
     \end{Figure}    
 
     Avoid seeking a single unified domain model representing the entire system. 
@@ -1771,7 +1702,7 @@
 
     \begin{Figure}
        \centering
-       \includegraphics[width=\linewidth]{bounded_context.png}
+       \includegraphics[width=0.6\linewidth]{bounded_context.png}
     \end{Figure}
 
     Ubiquitous language: a shared language between domain experts and developers, built from business terms.
@@ -1872,7 +1803,7 @@
 
     \begin{Figure}
        \centering
-       \includegraphics[width=0.85\linewidth]{aggregates.png}
+       \includegraphics[width=0.4\linewidth]{aggregates.png}
     \end{Figure}
 
     \textbf{Identifying microservices}
@@ -1898,19 +1829,18 @@
         \end{itemize}
         \item Use aggregates
         \begin{itemize}
-            \item A well-designed aggregate exhibits many of the characteristics
-            of a well-designed microservice:
-            \begin{itemize}
-                \item An aggregate is derived from business requirements
-                \item An aggregate typically has a high functional cohesion
-                \item Aggregates are typically loosely coupled
-            \end{itemize}
+            % \item A well-designed aggregate exhibits many of the characteristics
+            % of a well-designed microservice:
+            % \begin{itemize}
+            %     \item An aggregate is derived from business requirements
+            %     \item An aggregate typically has a high functional cohesion
+            %     \item Aggregates are typically loosely coupled
+            % \end{itemize}
             \item Combine related aggregates into a single service
         \end{itemize}
     \end{itemize}
 
-    \uline{Further guidelines}
-
+    % \uline{Further guidelines}
     \begin{itemize}
         \item Apply SRP: Each service should have only a small set of responsibilities
         \item Decompose by verb or use case and define services are responsible for particular actions
@@ -1933,16 +1863,16 @@
 
     \textbf{\uline{Event Storming}}
 
-    \begin{itemize}
-        \item Lightweight process
-        \begin{itemize}
-            \item Commonly used in the industry
-        \end{itemize}
-        \item Domain events are simply some sort of event that occurs in the domain
-        \& that are relevant.
-        \item Events record state changes
-        \item Things that happen in your business that u need to track or respond to
-    \end{itemize}
+    % \begin{itemize}
+    %     \item Lightweight process
+    %     \begin{itemize}
+    %         \item Commonly used in the industry
+    %     \end{itemize}
+    %     \item Domain events are simply some sort of event that occurs in the domain
+    %     \& that are relevant.
+    %     \item Events record state changes
+    %     \item Things that happen in your business that u need to track or respond to
+    % \end{itemize}
 
     \uline{Commands}
 
@@ -1972,36 +1902,38 @@
         \item You can create two different aggregates solving one problem delimited by one bounded context
     \end{itemize}
 
-    \begin{Figure}
-       \centering
-       \includegraphics[width=\linewidth]{finding_boundaries.png}
-    \end{Figure}
+    From one bounded context to another is an event that triggers a policy
 
-    \uline{Summary}
+    % \begin{Figure}
+    %    \centering
+    %    \includegraphics[width=\linewidth]{finding_boundaries.png}
+    % \end{Figure}
+
+    % \uline{Summary}
     
-    \begin{itemize}
-        \item Requirement analysis helps in the discovery of domain events.
-        \begin{itemize}
-            \item Command/event must come from a business need.
-        \end{itemize}
-        \item Start with business events, not CRUD
-        \begin{itemize}
-            \item Focus on domain events from real business needs, not technical data
-            operations
-        \end{itemize}
-        \item Not always true: One aggregate = one microservice;
+    % \begin{itemize}
+    %     \item Requirement analysis helps in the discovery of domain events.
+    %     \begin{itemize}
+    %         \item Command/event must come from a business need.
+    %     \end{itemize}
+    %     \item Start with business events, not CRUD
+    %     \begin{itemize}
+    %         \item Focus on domain events from real business needs, not technical data
+    %         operations
+    %     \end{itemize}
+    %     \item Not always true: One aggregate = one microservice;
 
-         Not always true: One bounded context = one microservice
-        \begin{itemize}
-            \item Do not assume that microservice boundaries are synonymous with the aggregates
-            or bounded context from DDD or Event Storming
-            \item Aggregates and bounded contexts inform service boundaries, but don't
-            map 1:1 to microservices always
-            \item A bounded context may contain multiple aggregates
-            \item Group by business capability and cohesion
-        \end{itemize}
-        \item Microservices boundaries evolve over time
-    \end{itemize}
+    %      Not always true: One bounded context = one microservice
+    %     \begin{itemize}
+    %         \item Do not assume that microservice boundaries are synonymous with the aggregates
+    %         or bounded context from DDD or Event Storming
+    %         \item Aggregates and bounded contexts inform service boundaries, but don't
+    %         map 1:1 to microservices always
+    %         \item A bounded context may contain multiple aggregates
+    %         \item Group by business capability and cohesion
+    %     \end{itemize}
+    %     \item Microservices boundaries evolve over time
+    % \end{itemize}
 
     \textbf{\uline{Lecture 8 - Microservice architecture}}
 
@@ -2047,14 +1979,14 @@
 
     \begin{Figure}
        \centering
-       \includegraphics[width=\linewidth]{orchestration.png}
+       \includegraphics[width=0.6\linewidth]{orchestration.png}
     \end{Figure}
 
     Choreography: inform each part of the system of its job, and let it work out the details
 
     \begin{Figure}
        \centering
-       \includegraphics[width=\linewidth]{choreography.png}
+       \includegraphics[width=0.6\linewidth]{choreography.png}
     \end{Figure}
 
     \textbf{Service discovery}
