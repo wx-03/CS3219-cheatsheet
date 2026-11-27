@@ -2005,6 +2005,85 @@
 
     \textbf{\uline{Lecture 8 - Microservice architecture}}
 
+    \textbf{Data independence} means microservices should not modify the same data
+
+    Saga pattern - each step of a transaction defines a compensating action
+
+    Separate compensation worker (in case ms goes down)
+
+    Better to move steps that are harder to compensate (such as notifs) towards the end of the transaction
+
+    \textbf{Command-Query-Responsibility-Segregation (CQRS)}
+
+    \begin{itemize}
+        \item Separates write path from read path
+        \item Advantages:
+        \begin{itemize}
+            \item Should something go wrong, internal state of db can be recovered from the log
+            \item Writes and reads can be optimized independently
+        \end{itemize}
+    \end{itemize}
+
+    \textbf{Service Communication}
+
+    \textbf{Interprocess communication: sync or async}
+
+    \begin{itemize}
+        \item Sync: Make request and wait for response
+        \item Notification: No reply expected
+        \item Async: Service replies asynchronously
+    \end{itemize}
+
+    \textbf{API gateway} is a server that is the single entry point into the system
+
+    Encapsulates the internal system architecture and provides an API that is tailored
+    to each client.
+
+    Gateway may have other responsibiliites (auth, monitoring, load balancing, caching, etc.)
+
+    \textbf{Orchestration vs choreography}
+
+    Orchestration: rely on central brain to guide and drive process
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{orchestration.png}
+    \end{Figure}
+
+    Choreography: inform each part of the system of its job, and let it work out the details
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{choreography.png}
+    \end{Figure}
+
+    \textbf{Service discovery}
+
+    API gateway needs to know location of each ms it communicates with
+
+    \begin{itemize}
+        \item Client-side discovery
+        \begin{itemize}
+            \item Client queries a service registry (a db of available service instances)
+            \item Client determines network locations of available service instances
+            \item Uses a load-balancing algo to select one of the available service instances to make a request
+            \item Service instances are registered and deregistered with the service registry
+        \end{itemize}
+        \item Server-side discovery
+        \begin{itemize}
+            \item Client makes a request to a service via a load balancer
+            \item Load balancer queries the service registry and routes each request to an available service instance (e.g. nginx or aws elastic laod balancer)
+            \item Service instances are registered and deregistered with the service registry
+        \end{itemize}
+        \item Service registry pattern
+        \begin{itemize}
+            \item Registry: a db of svcs, their instances, and locations
+            \item Service instances are registered with the service registry on startup and deregistered on shutdown
+            \item Client of the service and/or routers query the service registry to find the available instances of a service
+            \item Self-registration / 3rd party registration
+        \end{itemize}
+    \end{itemize}
+
     \textbf{\uline{Lecture 9 - Event-driven architecture}}
 
     \textbf{Events - four views}
