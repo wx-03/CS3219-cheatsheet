@@ -2218,5 +2218,301 @@
             \item Example: Typical network router (general TCP/IP communication).
         \end{itemize}
     \end{itemize}
+
+    \textbf{\uline{Lecture 10 - Messaging}}
+
+    \begin{itemize}
+        \item Distributed Application Development (DAD)
+        \item Can communicate through API / message / events with command / query
+        \item Challenges in communication between applications / components
+        \begin{itemize}
+            \item Different platforms, different programming language, different data formats
+            \item Need a common understanding between the applications / components
+            \item Network (un)reliability
+            \item Deal with change in the application / component, protocol, etc.
+        \end{itemize}
+        \item Mesage-oriented middleware (MOM)
+        \begin{itemize}
+            \item Makes applications / components loosely coupled
+            \item M.O.M takes care of seamless communication
+        \end{itemize}
+    \end{itemize}
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{every_dad_needs_mom.png}
+    \end{Figure}
+
+    \textbf{Enterprise Integration}
+    
+    Messaging technology enables enterprise integration
+
+    \begin{itemize}
+        \item Point-to-point (every application is connected to every other application, not good bc of coupling)
+        \item Hub-spoke integration (hub acts as a mediator; central point of failure  / bottleneck)
+        \item Enterprise service bus (message-based abstraction to connect apps and data to one another)
+    \end{itemize}
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{esb.png}
+    \end{Figure}
+
+    \begin{itemize}
+        \item Use of technology to integrate everything in an enterprise landscape
+        \begin{itemize}
+            \item Applications, data, cloud, API, processes, devices, ...
+        \end{itemize}
+        \item EI makes it possible for different systems and data sources to seamlessly share information with each other
+        \item EI patterns are a collection of technology-independent solutions to common integration problems
+        \begin{itemize}
+            \item EIP provde a common language for devs and application architects to describe integrations
+            \item EIP are vendor-independent
+        \end{itemize}
+    \end{itemize}
+
+    \textbf{Messaging Broker (aka MOM)}
+
+    \begin{itemize}
+        \item Software that provide messaging capabilities
+        \item E.g. Java Message Service (JMS), Amazon SQS
+    \end{itemize}
+
+    \textbf{Messaging systems}
+
+    \begin{itemize}
+        \item Construct messages
+        \item Transport messages
+        \item Route messages to the proper destination
+        \item Transform messages to a required format
+        \item Produce and consume messages
+        \item Manage and test the system
+    \end{itemize}
+
+    Every MOM should support these capabilities
+
+    \textbf{Message}
+
+    \begin{itemize}
+        \item Header
+        \begin{itemize}
+            \item Type of information being transmitted
+            \item Origin
+            \item Destination
+            \item Size
+            \item Ensures that data is reliably delivered to wherever it is supposed to be
+        \end{itemize}
+        \item Properties
+        \begin{itemize}
+            \item E.g. for rabbitmq, name, durable, exclusive, autodelete, arguments (e.g. TTL: 10000)
+        \end{itemize}
+        \item Body (payload)
+    \end{itemize}
+
+    \textbf{Message channels}
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{message_channels.png}
+    \end{Figure}
+
+    Request / reply channel
+
+    \begin{itemize}
+        \item A channel transmits data in one direction
+        \item A two-way message requires two channels
+    \end{itemize}
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{request_reply_channel.png}
+    \end{Figure}
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{sample_sent_request.png}
+    \end{Figure}
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{sample_request_reply.png}
+    \end{Figure}
+
+    \textbf{Request-reply chaining}
+
+    When a request causes a reply, and the reply is in turn another request that causes
+    another reply, and so on
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{request_reply_chaining.png}
+    \end{Figure}
+
+    \textbf{Special cases}
+
+    \begin{itemize}
+        \item How receiver handles messages that make no sense
+        \begin{itemize}
+            \item Invalid message channel
+            \begin{itemize}
+                \item For administrators to debug
+                \item Prevents crashing if something downstream is expecting it
+            \end{itemize}
+        \end{itemize}
+        \item How messaging system deals with messages it cannot deliver
+        \begin{itemize}
+            \item Dead letter channel
+            \begin{itemize}
+                \item Handling messages that could not be delivered
+                \item These can include logic errors in consumers that cause message processing to fail, network connectivity issues, or
+                      downstream service failures. This can result in unconsumed messages remaining in the queue.
+                \item Instead of trying to process failing messages until they expire, it is better to move them to a dead-letter queue after a few
+                      processing attempts.
+                \item Can use the properties of message to include information about number of retries and such other configuration information
+            \end{itemize}
+        \end{itemize}
+        \item How can the sender send a data item such that the receiver will know how to process it?
+        \begin{itemize}
+            \item Data type channel
+            \begin{itemize}
+                \item The receiver must know what type of messages it's receiving so that it knows how to process them
+                \item Workload is on the sender to identify and send messages to specific channels
+            \end{itemize}
+            \item Separate datatype channel for each type of data $\rightarrow$ all of the messages on a given channel will contain the same type of data
+        \end{itemize}
+    \end{itemize}
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{datatype_channel.png}
+    \end{Figure}
+
+    \textbf{Publish-subscribe channel (one way)}
+    
+    Used when multiple parties are interested in certian messages. Request is broadcasted to all interested parties.
+
+    \begin{itemize}
+        \item Pub-sub request-response pattern
+        \begin{itemize}
+            \item Useful in cases where it's important to communicate with multiple services that do their work in parallel,
+                  but all their responses need to be aggregated afterward
+            \begin{itemize}
+                \item A pub-sub channel is used for the request messages but a p2p channel is used for the response messages
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+
+    \textbf{Message router}
+
+    \begin{itemize}
+        \item Encapsulates routing logic
+        \item Message routers consume messages from one messaage channel and resinsert them into different message channels, depending on a set of conditions.
+        \item Either sender should decide where to send the message, or some other component should determine where message should be sent.
+        \item Reduce workload of sender
+    \end{itemize}
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{message_router.png}
+    \end{Figure}
+
+    \begin{itemize}
+        \item \textbf{Simple routers} route messages from one inbound channel to one or more outbound channels
+        \item \textbf{Composed routers} combine multiple simple routers to create more complex message flows
+    \end{itemize}
+
+    \textbf{Content-based router} examines the message content and routes it onto
+    a different channel based on the data contained in it
+
+    \begin{itemize}
+        \item Should have knowledge of all possible recepients and their capabilities / datatypes.
+        \item Changes in recipient list $\Rightarrow$ change in content-based router
+        \begin{itemize}
+            \item Decoupling between sender and receiver achieved
+        \end{itemize}
+    \end{itemize}
+
+    \textbf{Message filter}: special kind of content-based router that eliminates undesired messages from
+    a channel based on a set of criteria.
+
+    Has only a single output channel.
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{router_comparison.png}
+    \end{Figure}
+
+    \textbf{Context-based routers} examine the circumstances surrounding the message or request,
+    rather than relying solely on the paylaod. Different from content-based routing.
+
+    Examples of context include user identity, geographical location, server load, time, session
+    state, and service availability.
+
+    Commonly used to perform load balancing, test or failover functionality.
+
+    \textbf{Message splitter}: Splits a message into multiple messages
+
+    (e.g. split an order message into multiple order item messages so that each order
+    item messsage can be routed to the correct inventory system using a content-based router)
+
+    \textbf{Message aggregator}: Opposite of splitter. Turns multiple messages into a single message.
+
+    A filter that receives a stream of messages and identifies messages that are correlated.
+    Once a complete set of messages has been received, the Aggregator collects information
+    from each correlated message and publishes a single, aggregated message to the output
+    channel for further processing.
+
+    \textbf{Message scatter-gather}
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{message_scatter_gather.png}
+    \end{Figure}
+
+    Ideal for requesting responses from multiple parties, then aggregating and processing the data.
+
+    \textbf{Message transformation}
+
+    Message translator between client and service converts mesages from one format to another
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{message_translator.png}
+    \end{Figure}
+
+    \textbf{Canonical data model}
+    
+    If a large number of applciations communicate with each other, one message translator
+    may be needed between each pair of communicating applications. A change in data format
+    would need change in all translators involved. New application added $\Rightarrow$ new translators
+    required from all existing applications.
+
+    Solution: Produce and consume using common format (canonical format)
+
+    \begin{Figure}
+       \centering
+       \includegraphics[width=\linewidth]{canonical_data_model.png}
+    \end{Figure}
+
+    \textbf{Message endpoints}
+
+    \begin{itemize}
+        \item Used to EITHER send messages or receive them
+        \item Channel-specific, an application uses multiple endpoints to interface with multiple channels
+        \item Message consumer endpoints
+        \begin{itemize}
+            \item \textbf{Polling consumer:} An application needs to consume messages, but it wants
+                  to control when it consumes each message
+                  \begin{itemize}
+                    \item Proactively reads messages when it is ready to consume them (e.g. RabbitMQ basic.get function)
+                  \end{itemize}
+            \item \textbf{Event-Driven consumer:} The receiver acts like the message delivery is an event
+                  that triggers the receiver into action
+                  \begin{itemize}
+                    \item Reactively processes a message on its arrival (e.g. RabbitMQ basic.consume function)
+                  \end{itemize}
+        \end{itemize}
+    \end{itemize}
+
 \end{multicols*}
 \end{document}
